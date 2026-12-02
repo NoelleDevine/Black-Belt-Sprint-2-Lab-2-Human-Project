@@ -2,17 +2,19 @@ public class Human {
     // Data members
     private String name;
     private int age;
-    private String sleep;
+    private Boolean sleep;
     private String hairColor;
     private String mood;
+    private int bankBalance;
     
     // Basic constructor
-    public Human(String name, int age, String sleep, String hairColor, String mood) {
+    public Human(String name, int age, Boolean sleep, String hairColor, String mood, int bankBalance) {
         this.name = name;
         this.age = age;
         this.sleep = sleep;
-        this.eat = hairColor;
+        this.hairColor = hairColor;
         this.mood = mood;
+        this.bankBalance = bankBalance;
     }
     
     // Getter methods
@@ -24,7 +26,7 @@ public class Human {
         return age;
     }
 
-    public String getSleep(){
+    public Boolean getSleep(){
         return sleep;
     }
 
@@ -34,6 +36,10 @@ public class Human {
 
     public String getmood(){
         return mood;
+    }
+
+    public int bankBalance(){
+        return bankBalance;
     }
     
     // Setter methods
@@ -45,7 +51,7 @@ public class Human {
         this.age = (age > 0) ? age : 1; // Ensure the age is positive
     }
 
-    public void setSleep(String sleep) {
+    public void setSleep(Boolean sleep) {
         this.sleep = sleep;
     }
 
@@ -57,12 +63,20 @@ public class Human {
         this.mood = mood;
     }
 
+    public void setbankBalance(int bankBalance) {
+        this.bankBalance = bankBalance;
+    }
+
     // Custom method
     public void talk(String message) {
         System.out.println(name + " says: " + message);
-        System.out.println("person is " + sleep);
+        if (sleep == true) {
+            System.out.println("person is sleeping");
+        } else {
+            System.out.println("person is awake");
+        }
         System.out.println("persons hair is " + hairColor);
         System.out.println("person is feeling " + mood);
+        System.out.println("person has $" + bankBalance + " in their bank account");
     }
 }
-
