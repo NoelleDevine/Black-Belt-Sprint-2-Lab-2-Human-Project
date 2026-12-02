@@ -3,12 +3,16 @@ public class Human {
     private String name;
     private int age;
     private String sleep;
+    private String hairColor;
+    private String mood;
     
     // Basic constructor
-    public Human(String name, int age, String sleep) {
+    public Human(String name, int age, String sleep, String hairColor, String mood) {
         this.name = name;
         this.age = age;
         this.sleep = sleep;
+        this.eat = hairColor;
+        this.mood = mood;
     }
     
     // Getter methods
@@ -23,6 +27,14 @@ public class Human {
     public String getSleep(){
         return sleep;
     }
+
+    public String getHairColor(){
+        return hairColor;
+    }
+
+    public String getmood(){
+        return mood;
+    }
     
     // Setter methods
     public void setName(String name) {
@@ -36,10 +48,21 @@ public class Human {
     public void setSleep(String sleep) {
         this.sleep = sleep;
     }
+
+    public void setHairColor(String hairColor) {
+        this.hairColor = hairColor;
+    }
     
+    public void setmood(String mood) {
+        this.mood = mood;
+    }
+
     // Custom method
     public void talk(String message) {
         System.out.println(name + " says: " + message);
         System.out.println("person is " + sleep);
+        System.out.println("persons hair is " + hairColor);
+        System.out.println("person is feeling " + mood);
     }
 }
+
